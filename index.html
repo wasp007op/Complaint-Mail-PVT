@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Charger Complaint Mail Maker</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#14181f;--mu:#5d6675;--bd:#d9dde4;--ac:#0a7d5a;--acx:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#111418;--card:#1b2027;--tx:#eceff4;--mu:#98a2b3;--bd:#2d343e;--ac:#3ecf9f;--acx:#06251b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:4px 0 2px}p.sub{margin:0 0 14px;color:var(--mu);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+label{display:block;font-size:.85rem;color:var(--mu);margin:10px 0 4px}label:first-child{margin-top:0}
+select{width:100%;padding:10px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;font-weight:600;padding:10px 16px;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:var(--acx);cursor:pointer}
+button.alt{background:transparent;color:var(--ac)}
+.subj{font-weight:600;margin-bottom:8px}
+#mail{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:12px;font-size:.95rem;overflow-x:auto}
+#err{color:#c0392b;margin:8px 0}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ac);color:var(--acx);padding:8px 16px;border-radius:20px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+</style></head><body><main>
+<h1>Charger Complaint Mail Maker</h1>
+<p class="sub">Pick the charger and the complaint. Then copy.</p>
+<div id="err" hidden></div>
+<div class="card">
+<label for="ch">1. Charger</label>
+<select id="ch"><option value="">Select charger…</option></select>
+<label for="is">2. Complaint</label>
+<select id="is" disabled><option value="">Select charger first</option></select>
+</div>
+<div class="card" id="out" hidden>
+<div class="subj" id="subj"></div>
+<div id="mail"></div>
+<div class="btns"><button id="cm">Copy mail</button><button class="alt" id="cs">Copy subject</button></div>
+</div>
+</main><div id="toast">Copied ✓</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var T={};
+function load(u){return fetch(u+"?v="+Date.now()).then(function(r){if(!r.ok)throw new Error(u);return r.text()})}
+function parseT(t){var cur=null;t.split(/\r?\n/).forEach(function(l){
+ if(/^## /.test(l)){var p=l.slice(3).split("|");var c=p[0].trim(),i=(p[1]||"").trim();T[c]=T[c]||{};cur=T[c][i]=[]}
+ else if(/^#/.test(l)){}else if(cur)cur.push(l)});
+ for(var c in T)for(var i in T[c])T[c][i]=T[c][i].join("\n").trim()}
+function fill(sel,arr,ph){sel.innerHTML='<option value="">'+ph+'</option>'+arr.map(function(x){return"<option>"+x+"</option>"}).join("")}
+load("templates.txt").then(function(a){parseT(a);fill($("ch"),Object.keys(T),"Select charger…")})
+.catch(function(e){var x=$("err");x.hidden=false;x.textContent="Could not load "+e.message+". Open this page from the Netlify link, not as a file."});
+$("ch").onchange=function(){var c=this.value,s=$("is");
+ if(c){fill(s,Object.keys(T[c]),"Select complaint…");s.disabled=false}else{s.innerHTML='<option value="">Select charger first</option>';s.disabled=true}render()};
+$("is").onchange=render;
+function render(){var c=$("ch").value,k=$("is").value;
+ var o=$("out");if(!c||!k||!T[c][k]){o.hidden=true;return}
+ $("subj").textContent="Subject: Complaint Regarding "+(c==="Legrand"?"Legrand Box":c+" Charger")+" - Ticket ID";
+ $("mail").textContent=T[c][k];o.hidden=false}
+function toast(){var t=$("toast");t.style.opacity=1;setTimeout(function(){t.style.opacity=0},1400)}
+function copy(txt){
+ function fb(){var a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast()}catch(e){}document.body.removeChild(a)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(toast,fb);else fb()}
+$("cm").onclick=function(){copy($("mail").textContent)};
+$("cs").onclick=function(){copy($("subj").textContent.replace(/^Subject: /,""))};
+</script></body></html>

@@ -1,0 +1,22 @@
+# Who to send to. Edit names here when they change.
+# {RM} is replaced by the Tata Motors RM of the state picked on the page.
+# {SPOC} is replaced by the Exicom regional SPOC of that state.
+
+[Legrand]
+To: Legrand customer care mail
+CC: Surendra Kumar, Ishaan Arora, {RM}
+
+[Exicom]
+To: evsupport@exicom.in
+CC: {SPOC}, Harjinder Pal Singh, {RM}
+Note for DOA (dead on arrival) cases: also send to Pawan Gupta
+
+[Tata Motors RM]
+Qasim: Gujarat, Maharashtra, Goa
+Ritesh: Madhya Pradesh, Bihar, West Bengal, Sikkim, North East, Odisha, Jharkhand, Andhra Pradesh, Telangana
+Karthik: Tamil Nadu, Kerala, Karnataka, Puducherry
+Tushar: Delhi, Noida, Haryana, Punjab, Himachal Pradesh, Rajasthan, Uttar Pradesh, Uttarakhand
+
+[Exicom SPOC]
+Iyyapan: Tamil Nadu
+Jugesh: Bihar
