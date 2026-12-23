@@ -1,10 +1,11 @@
 # HOW TO ADD A NEW TEMPLATE
 # 1. Copy one block below (from the ## line to the signature).
 # 2. Paste it at the end of this file.
-# 3. Change the ## line: ## Charger | Issue name   (charger must be Legrand or Exicom)
+# 3. Change the ## line: ## Charger | Issue name   (e.g. Legrand, Exicom, Tata Power)
 # 4. Change the mail text. Save (commit). The website updates in about 30 seconds.
 # Lines starting with a single # are notes and are ignored.
-# Subject is made automatically: Complaint Regarding <Charger> Charger – <Issue>
+# Optional: put "Subject: ..." on the line right after ## to set your own subject.
+# Otherwise the subject is made automatically: Complaint Regarding <Charger> Charger – <Issue>
 
 ## Legrand | No power supply
 Dear Team,
@@ -18,23 +19,21 @@ Customer Email ID:
 Case Details:
 
 Thanks & Regards,
-Abin Sounder Raj
+
 TATA EV Charging Support
 1800 209 8989
 
 ## Legrand | MCB tripping
+Subject: Complaint Regarding Legrand Box -
 Dear Team,
-
-We have received a customer complaint regarding their Legrand box. The customer has reported that the MCB keeps tripping even though no portable charger is plugged in.
-
-Kindly connect with the customer and take necessary action to resolve the issue without delay.
-
-Customer Email ID:
-
+We received a customer complaint regarding the Legrand box. The customer reported that the MCB inside the box trips even when the portable charger is not plugged in.
+Kindly connect with the customer and provide the necessary support to resolve the issue at the earliest.
+Email Id: 
 Case Details:
 
+
 Thanks & Regards,
-Abin Sounder Raj
+
 TATA EV Charging Support
 1800 209 8989
 
@@ -50,7 +49,7 @@ Customer Email ID:
 Case Details:
 
 Thanks & Regards,
-Abin Sounder Raj
+
 TATA EV Charging Support
 1800 209 8989
 
@@ -66,7 +65,7 @@ Customer Email ID:
 Case Details:
 
 Thanks & Regards,
-Abin Sounder Raj
+
 TATA EV Charging Support
 1800 209 8989
 
@@ -82,7 +81,7 @@ Customer Email ID:
 Case Details:
 
 Thanks & Regards,
-Abin Sounder Raj
+
 TATA EV Charging Support
 1800 209 8989
 
@@ -98,7 +97,7 @@ Customer Email ID:
 Case Details:
 
 Thanks & Regards,
-Abin Sounder Raj
+
 TATA EV Charging Support
 1800 209 8989
 
@@ -114,7 +113,7 @@ Customer Email ID:
 Case Details:
 
 Thanks & Regards,
-Abin Sounder Raj
+
 TATA EV Charging Support
 1800 209 8989
 
@@ -132,7 +131,7 @@ Customer Email ID:
 Case Details:
 
 Thanks & Regards,
-Abin Sounder Raj
+
 TATA EV Charging Support
 1800 209 8989
 
@@ -148,7 +147,7 @@ Customer Email ID:
 Case Details:
 
 Thanks & Regards,
-Abin Sounder Raj
+
 TATA EV Charging Support
 1800 209 8989
 
@@ -164,6 +163,53 @@ Customer Email ID:
 Case Details:
 
 Thanks & Regards,
-Abin Sounder Raj
+
+TATA EV Charging Support
+1800 209 8989
+
+## Tata Power | Charger Relocation
+Subject: Request Regarding Relocation of Home Charger -
+Dear Team,
+
+We received a customer request to relocate their charger to a new location.
+
+Customer Email id : 
+
+Case details :
+
+
+Thanks & Regards,
+
+TATA EV Charging Support
+1800 209 8989
+
+## Tata Power | Installation Pending
+Subject: Request Regarding Installation Pending –
+Dear Team,
+
+We have received below complaint from customer, kindly share the response within next 4 Working Hrs in below format :
+ 
+1.       Customer Contacted : Y/N
+2.       Customer Appointment Date and Time :
+3.       Issue Resolved : Y/N
+4.       Any Other Remarks:
+
+
+Please find the relevant complaint details below :-
+
+
+Thanks & Regards,
+
+TATA EV Charging Support
+1800 209 8989
+
+## Tata Power | Exicom Upgrade
+Subject: Request Regarding upgrade of Exicom charger -
+Dear Team,
+We have received a customer request to upgrade their Exicom charger from 3.3 kW to 7.2 kW. The customer has confirmed that they have completed all necessary requirements as advised by Tata Power to support 7.2 kW charging.
+Case Details:
+
+Thanks & Regards,
+
 TATA EV Charging Support
 1800 209 8989
