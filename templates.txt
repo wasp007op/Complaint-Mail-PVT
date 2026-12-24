@@ -26,9 +26,13 @@ TATA EV Charging Support
 ## Legrand | MCB tripping
 Subject: Complaint Regarding Legrand Box -
 Dear Team,
+
 We received a customer complaint regarding the Legrand box. The customer reported that the MCB inside the box trips even when the portable charger is not plugged in.
+
 Kindly connect with the customer and provide the necessary support to resolve the issue at the earliest.
+
 Email Id: 
+
 Case Details:
 
 Thanks & Regards,
@@ -187,10 +191,10 @@ Dear Team,
 
 We have received below complaint from customer, kindly share the response within next 4 Working Hrs in below format :
  
-1.       Customer Contacted : Y/N
-2.       Customer Appointment Date and Time :
-3.       Issue Resolved : Y/N
-4.       Any Other Remarks:
+          1.       Customer Contacted : Y/N
+          2.       Customer Appointment Date and Time :
+          3.       Issue Resolved : Y/N
+          4.       Any Other Remarks:
 
 
 Please find the relevant complaint details below :-
@@ -203,7 +207,9 @@ TATA EV Charging Support
 ## Tata Power | Exicom Upgrade
 Subject: Request Regarding upgrade of Exicom charger -
 Dear Team,
+
 We have received a customer request to upgrade their Exicom charger from 3.3 kW to 7.2 kW. The customer has confirmed that they have completed all necessary requirements as advised by Tata Power to support 7.2 kW charging.
+
 Case Details:
 
 Thanks & Regards,
